@@ -1,22 +1,113 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My First Website</title>
+  <title>Chess Till Suhoor ♟️</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
       font-family: Arial;
       text-align: center;
-      background-color: #f4f4f4;
-      padding: 50px;
+      background-color: #222;
+      color: white;
     }
-    h1 {
-      color: #333;
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 60px);
+      grid-template-rows: repeat(8, 60px);
+      width: 480px;
+      margin: 40px auto;
+    }
+
+    .square {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    .light { background-color: #f0d9b5; }
+    .dark { background-color: #b58863; }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #popup {
+      display: none;
+      margin-top: 20px;
     }
   </style>
 </head>
 <body>
-  <h1>Hello Laiba 👋</h1>
-  <p>This website works on laptop, Android and iPhone ✨</p>
+
+<h1>One Move To Checkmate ♟️</h1>
+
+<div class="board" id="board"></div>
+
+<div id="popup">
+  <h2>chess till suhoor?</h2>
+  <button onclick="yesClick()">Yes</button>
+  <button onclick="noClick()">No</button>
+</div>
+
+<script>
+  const board = document.getElementById("board");
+
+  let queenPosition = 59; // starting square
+  let kingPosition = 4;   // black king
+
+  function createBoard() {
+    for (let i = 0; i < 64; i++) {
+      const square = document.createElement("div");
+      square.classList.add("square");
+
+      const row = Math.floor(i / 8);
+      const col = i % 8;
+      if ((row + col) % 2 === 0) {
+        square.classList.add("light");
+      } else {
+        square.classList.add("dark");
+      }
+
+      if (i === queenPosition) {
+        square.innerHTML = "♕";
+        square.onclick = moveQueen;
+      }
+
+      if (i === kingPosition) {
+        square.innerHTML = "♚";
+      }
+
+      board.appendChild(square);
+    }
+  }
+
+  function moveQueen() {
+    const squares = document.querySelectorAll(".square");
+    squares[queenPosition].innerHTML = "";
+    queenPosition = 12; // checkmate square
+    squares[queenPosition].innerHTML = "♕";
+
+    document.getElementById("popup").style.display = "block";
+  }
+
+  function yesClick() {
+    alert("cool 😌");
+  }
+
+  function noClick() {
+    alert("you can't say no dumbass 😭");
+  }
+
+  createBoard();
+</script>
+
 </body>
 </html>
